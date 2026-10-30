@@ -1,0 +1,140 @@
+/* ==============================================================================
+   Escribe si puedes — Temas Visuales (Colores de la Máquina)
+   Paletas cromáticas conmutables inspiradas en modelos mecánicos clásicos
+   ============================================================================== */
+
+/* Verde Olivetti: verde oliva con latón */
+:root[data-theme="olivetti"] {
+  --bg-from: #2b3a33;
+  --bg-to: #17211c;
+  --machine: #1f2a25;
+  --machine-light: #2c3a33;
+  --machine-shadow: #121a16;
+  --panel-a: #26332c;
+  --panel-b: #16201b;
+  --key-a: #34443b;
+  --key-b: #121a16;
+  --track: #0c120f;
+  --brass: #c9a45c;
+  --brass-light: #ebd08f;
+  --brass-dark: #8a6a2b;
+}
+
+/* Azul tinta: pluma fuente y papel crema */
+:root[data-theme="tinta"] {
+  --bg-from: #2a3a4e;
+  --bg-to: #141d29;
+  --machine: #1c2735;
+  --machine-light: #2a384a;
+  --machine-shadow: #0f1620;
+  --panel-a: #243244;
+  --panel-b: #141d29;
+  --key-a: #33455b;
+  --key-b: #0f1620;
+  --track: #0a1018;
+  --brass: #cdb37a;
+  --brass-light: #e8d7a8;
+  --brass-dark: #85703f;
+}
+
+/* Hierro Royal: carcasa negra con cromo */
+:root[data-theme="royal"] {
+  --bg-from: #3a3a37;
+  --bg-to: #1c1c1a;
+  --machine: #1f1f1d;
+  --machine-light: #2f2f2c;
+  --machine-shadow: #111110;
+  --panel-a: #2a2a27;
+  --panel-b: #171715;
+  --key-a: #3b3b37;
+  --key-b: #141412;
+  --track: #0d0d0c;
+  --brass: #a8a597;
+  --brass-light: #d6d2c4;
+  --brass-dark: #6e6b5f;
+}
+
+/* Vino burdeos: forro de libro antiguo */
+:root[data-theme="burdeos"] {
+  --bg-from: #4b232b;
+  --bg-to: #260f14;
+  --machine: #2b1519;
+  --machine-light: #3d2025;
+  --machine-shadow: #180a0d;
+  --panel-a: #351a1f;
+  --panel-b: #1f0e11;
+  --key-a: #47262c;
+  --key-b: #170a0d;
+  --track: #120708;
+  --brass: #b8955a;
+  --brass-light: #dcc088;
+  --brass-dark: #7a5f30;
+}
+
+/* Escritorio claro: máquina oscura sobre madera clara y papel más luminoso */
+:root[data-theme="escritorio"] {
+  --bg-from: #d6ccb4;
+  --bg-to: #b9ae94;
+  --paper: #f3ead2;
+  --paper-edge: #e2d6b3;
+  --machine: #2a2824;
+  --machine-light: #3a3731;
+  --machine-shadow: #171613;
+  --panel-a: #2f2c27;
+  --panel-b: #1c1a16;
+  --key-a: #3d3a33;
+  --key-b: #171612;
+  --track: #100e0b;
+}
+
+/* Café clásico: la máquina original */
+:root[data-theme="cafe"] {
+  --bg-from: #3a2c1f;
+  --bg-to: #241a10;
+  --machine: #221f1b;
+  --machine-light: #322d26;
+  --machine-shadow: #16130f;
+  --panel-a: #2c2822;
+  --panel-b: #1a1712;
+  --key-a: #3a352c;
+  --key-b: #17140f;
+  --track: #100e0b;
+  --brass: #b6873b;
+  --brass-light: #e0be7c;
+  --brass-dark: #7d5a26;
+}
+
+/* Botón de cambio de tema */
+.theme-knob {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, var(--panel-a), var(--panel-b));
+  border: 1px solid var(--brass-dark);
+  border-radius: 10px;
+  padding: 0.4rem 0.8rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.78rem;
+  color: var(--paper);
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform var(--trans);
+}
+
+.theme-knob:hover {
+  transform: translateY(1px);
+}
+
+.theme-knob:focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: 2px;
+}
+
+.theme-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-from);
+  border: 2px solid var(--brass-light);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}

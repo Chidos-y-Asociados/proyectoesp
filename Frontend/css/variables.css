@@ -1,0 +1,92 @@
+/* ==============================================================================
+   Escribe si puedes — Variables Globales, Reset y Capa de Peligro
+   Paleta retro: máquina de escribir, papel envejecido, tinta, latón y cinta roja
+   ============================================================================== */
+
+:root {
+  /* Papel */
+  --paper: #ecdfc0;
+  --paper-edge: #d9c898;
+  --paper-shadow: #b9a877;
+  --paper-line: rgba(80, 60, 30, 0.14);
+  --paper-margin: rgba(150, 40, 40, 0.35);
+  --hole-shadow: rgba(40, 30, 15, 0.4);
+
+  /* Tinta / texto */
+  --ink: #2b2016;
+  --ink-soft: #5b4a38;
+  --ink-faint: #8a7860;
+
+  /* Cuerpo de la máquina */
+  --machine: #221f1b;
+  --machine-light: #322d26;
+  --machine-shadow: #16130f;
+
+  /* Latón */
+  --brass: #b6873b;
+  --brass-light: #e0be7c;
+  --brass-dark: #7d5a26;
+
+  /* Cinta de tinta */
+  --ribbon-black: #201c18;
+  --ribbon-red: #7c2020;
+  --ribbon-red-bright: #b23a34;
+
+  /* Estados */
+  --success: #4a6b45;
+  --success-light: #7ea377;
+
+  /* Colores que cambian con el tema */
+  --bg-from: #3a2c1f;
+  --bg-to: #241a10;
+  --panel-a: #2c2822;
+  --panel-b: #1a1712;
+  --key-a: #3a352c;
+  --key-b: #17140f;
+  --track: #100e0b;
+  --radius-card: 10px;
+  --trans: 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.05) 0px, rgba(0, 0, 0, 0.05) 1px, transparent 1px, transparent 5px),
+    linear-gradient(160deg, var(--bg-from) 0%, var(--bg-to) 100%);
+  color: var(--ink);
+  font-family: 'Work Sans', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==============================================================================
+   Capa de peligro por inactividad — la página se va tiñendo de tinta roja
+   ============================================================================== */
+.danger-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 500;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(124, 32, 32, 0.85) 100%);
+  transition: opacity 0.15s linear;
+}
+
+.danger-overlay.critical {
+  animation: inkPulse 0.7s infinite alternate;
+}
+
+@keyframes inkPulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0.97;
+  }
+}

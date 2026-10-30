@@ -1,0 +1,388 @@
+/* ==============================================================================
+   Escribe si puedes — Modales y Paneles Flotantes
+   Selector de dificultad, Game Over, Descanso Pomodoro y Reporte de Sesión
+   ============================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 12, 8, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  background: linear-gradient(var(--paper), var(--paper-edge));
+  border: 1px solid var(--paper-shadow);
+  border-radius: 6px;
+  max-width: 480px;
+  width: 100%;
+  padding: 2rem 2.1rem;
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.modal-icon {
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-title {
+  font-family: 'Special Elite', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.modal-desc {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+}
+
+.modal-danger .modal-icon {
+  color: var(--ribbon-red);
+}
+
+.modal-break .modal-icon {
+  color: var(--success);
+}
+
+.modal-summary {
+  max-width: 540px;
+}
+
+.game-over-stats {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Selector de niveles */
+.levels-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.level-card {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--paper-shadow);
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  transition: background var(--trans), border-color var(--trans);
+}
+
+.level-card:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.level-card.selected {
+  background: rgba(124, 32, 32, 0.08);
+  border-color: var(--ribbon-red);
+}
+
+.level-card:focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: 2px;
+}
+
+.level-card-info h3 {
+  font-family: 'Special Elite', serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.level-card-info p {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.level-badge-tag {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  border: 1px solid var(--paper-shadow);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Descanso Pomodoro */
+.break-timer-card {
+  background: rgba(74, 107, 69, 0.1);
+  border: 1px solid rgba(74, 107, 69, 0.35);
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin-bottom: 1.4rem;
+}
+
+.break-time {
+  font-family: 'Courier Prime', monospace;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* Reporte final */
+.stars-rating {
+  font-size: 1.7rem;
+  color: var(--brass);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.4rem;
+}
+
+.final-score-pill {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.3rem;
+}
+
+.final-score-pill strong {
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.metrics-table {
+  border-top: 1px solid var(--paper-shadow);
+  padding-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  border-bottom: 1px dotted var(--paper-shadow);
+}
+
+.metric-row:last-child {
+  border-bottom: none;
+}
+
+.metric-row strong {
+  color: var(--ink);
+}
+
+/* Nota del mentor de IA, como una hoja carbón sujeta con cinta */
+.ai-review-card {
+  position: relative;
+  background: rgba(0, 0, 0, 0.035);
+  border: 1px solid var(--paper-shadow);
+  border-radius: 3px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  text-align: left;
+  transform: rotate(-0.6deg);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.ai-review-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 70px;
+  height: 22px;
+  background: rgba(214, 194, 140, 0.75);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.ai-review-header {
+  margin-bottom: 0.5rem;
+}
+
+.ai-review-badge {
+  font-family: 'Special Elite', serif;
+  font-size: 0.78rem;
+  color: var(--ribbon-red);
+}
+
+.ai-review-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Sección de Corrección de Estilo */
+.style-review-card {
+  position: relative;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--paper-shadow);
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  transform: rotate(0.4deg);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.style-review-card::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 24px;
+  width: 50px;
+  height: 20px;
+  background: rgba(214, 194, 140, 0.7);
+  transform: rotate(2deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.style-review-header {
+  margin-bottom: 0.7rem;
+}
+
+.style-review-badge {
+  font-family: 'Special Elite', serif;
+  font-size: 0.82rem;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.style-review-status {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  padding: 0.4rem 0;
+}
+
+.style-suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.style-item {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--paper-shadow);
+  border-radius: 4px;
+  padding: 0.7rem 0.85rem;
+  font-family: 'Courier Prime', monospace;
+}
+
+.style-item-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.style-badge-tag {
+  font-family: 'Special Elite', serif;
+  font-size: 0.68rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.style-badge-tag.original {
+  background: rgba(124, 32, 32, 0.12);
+  color: var(--ribbon-red);
+  border: 1px solid rgba(124, 32, 32, 0.25);
+}
+
+.style-badge-tag.suggestion {
+  background: rgba(74, 107, 69, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(74, 107, 69, 0.3);
+}
+
+.style-quote {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin: 0;
+  word-break: break-word;
+}
+
+.style-item-body {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.style-replacement {
+  font-size: 0.86rem;
+  color: var(--ink);
+  font-weight: 700;
+  margin: 0;
+  word-break: break-word;
+}
+
+.style-reason {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+  line-height: 1.4;
+  border-top: 1px dotted var(--paper-shadow);
+  padding-top: 0.3rem;
+}
+
+.style-fallback-msg {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop {
+    animation: none;
+  }
+}
