@@ -1,0 +1,26 @@
+# Python y caché
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Control de versiones
+.git/
+.gitignore
+
+# Documentación del proyecto (no requerida en tiempo de ejecución)
+docs/
+
+# Editores y configuraciones locales
+.vscode/
+.idea/
+
+# Archivos de configuración de Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
